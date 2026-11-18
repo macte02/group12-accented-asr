@@ -1,0 +1,14 @@
+# data and scoring (roles A and C)
+datasets>=3.0
+huggingface_hub
+soundfile
+scipy
+numpy
+pandas
+jiwer>=3.0
+pyyaml
+matplotlib
+pytest
+
+# models (role B); torch should come from the CUDA index, see README
+openai-whisper

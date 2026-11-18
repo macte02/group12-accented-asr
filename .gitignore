@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# audio and model files stay out of git
+*.wav
+*.flac
+*.parquet
+*.pt
+*.bin
+*.arpa
+*.arpa.gz
+data/raw/
+data/cache/

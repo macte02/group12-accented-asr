@@ -1,0 +1,201 @@
+utt_id,ref_words,hits,sub,del,ins,errors,ref_chars,char_errors,ref_norm,hyp_norm
+dev-00020,4,2,2,0,1,3,20,10,what is the question,thank you for the question
+dev-00035,2,1,1,0,0,1,13,6,banana leaves,another leaves
+dev-00040,57,52,0,5,0,5,253,22,that is like that is like what we eat at christmas for some reason i have no idea it is not a christmas food but it is just my grandmother my dad okay the way my grand my mom is mother makes them reminds my dad a lot of the way his mom used to make them,that is like what we eat at christmas for some reason i have no idea it is not a christmas food but it is just my grandmother my dad okay the way my mom is mother makes them reminds my dad a lot of the way his mom used to make them
+dev-00123,9,7,0,2,0,2,53,10,and like got like massive amounts of radiation damage,and got massive amounts of radiation damage
+dev-00137,3,0,2,1,0,3,9,7,i love it,all right
+dev-00157,8,5,0,3,0,3,32,12,right it is you have to watch it,you have to watch it
+dev-00202,26,21,3,2,1,6,112,21,yes and it always feels really weird for me when i am like on a day shift from 9 through 5 or 10 till 6 whatever,yeah and it always feels really weird for me when i am on like a day shift 9 to 5 or 10 to 6 whatever
+dev-00214,14,13,0,1,0,1,68,5,yeah my friend at work she said that last month she did 8 sleepovers,my friend at work she said that last month she did 8 sleepovers
+dev-00246,12,7,0,5,0,5,53,19,i mean that is like officially but it is it is really,i mean that is like officially but
+dev-00275,8,3,1,4,0,5,31,16,i know but it can be a nuisance,to be a nuisance
+dev-00282,26,23,0,3,0,3,109,14,will be more like firm the the one from the can is quite like soft and mushy in a way if you know what i mean,will be more firm the one from the can is quite soft and mushy in a way if you know what i mean
+dev-00289,20,19,0,1,0,1,107,5,that thai curry paste before i have tried different other thai curry paste but not like the tesco brand one,thai curry paste before i have tried different other thai curry paste but not like the tesco brand one
+dev-00313,35,33,0,2,0,2,161,8,we did not want the we did not want people to have the option to like move around the track like well if it is a 32nd track they can just skip wherever they want,did not want the we did not want people to have the option to like move around the track like if it is a 32nd track they can just skip wherever they want
+dev-00350,1,0,1,0,0,1,4,4,yeah,up
+dev-00399,17,11,0,6,0,6,80,24,the whole the whole joy is to to to to watch something and then like like scream,the whole joy is to watch something and then like scream
+dev-00459,12,12,0,0,6,6,66,31,what about you how did you feel after watching alice in wonderland,what about you how did you feel after watching alice in wonderland it was alice in wonderland was
+dev-00607,15,14,0,1,0,1,67,4,yeah i do not know like the chamber of secrets is my most hated one,yeah i do not know like chamber of secrets is my most hated one
+dev-00609,10,6,2,2,0,4,51,13,and then prisoner of azkaban or also goblet of fire,and then prisoner of azkaban oh also lovely
+dev-00614,13,12,1,0,0,1,76,6,yeah i think it was because of the whole triwizard tournament the challenges,yeah i think it was because of the whole drivers tournament the challenges
+dev-00666,12,8,0,4,0,4,66,16,do not have the same sense of connection with harry potter anymore,same sense of connection with harry potter anymore
+dev-00691,1,1,0,0,0,0,4,0,yeah,yeah
+dev-00793,1,1,0,0,0,0,3,0,one,one
+dev-00885,54,45,1,8,0,9,257,41,yes i tried it there it was really good and apart from from sushi i mean okay sushi is one dish one of their one of their dishes but then there is they have 1000000 ways to cook fish also they they have a lot of ways to cook meat mostly griddle griddle meat,yes i tried it there it was really good and apart from sushi i mean okay sushi is one dish one of their dishes but then they have 1000000 ways to cook fish also they have a lot of ways to cook meat mostly grilled meat
+dev-00950,18,12,1,5,0,6,75,20,and but but it was a it was a fun trip yeah i have got phone memories there,but it was a fun trip yeah i have got fond memories there
+dev-00954,44,40,1,3,2,6,232,22,it was it is very very strong actually the chinese culture there there is lot of temples lots of you know their ways of living and what have you but it is very egli englishized so almost all the young people especially speak english,it is very very strong actually the chinese culture there there is a lot of temples lots of you know their ways of living and what have you but it is very anglicized so almost all the young people especially they speak english
+dev-00960,60,57,1,2,0,3,277,10,i mean it was similar in in hong kong as in in the main city you get by with english and when talking to youngsters but as soon as you go into the outskirts it is the same thing but the science at least were also mostly in english as well so because of that you know you get by,i mean it was similar in hong kong as in the main city you get by with english and when talking to youngsters but as soon as you go into the outskirts it is the same thing but the signs at least were also mostly in english as well so because of that you know you get by
+dev-00976,34,31,0,3,0,3,145,7,i have no idea i would need to look it up but yeah it i i i think it is not the highest tower in the world but it is the highest observation deck,i have no idea i would need to look it up but yeah i think it is not the highest tower in the world but it is the highest observation deck
+dev-00995,38,35,0,3,0,3,199,11,and yeah japan is very long so the hokkaido at the north is very cold apparently while okinawa is is tropical while tokyo was was was very very mild summer was quite hot but autumn was extremely mild,and yeah japan is very long so the hokkaido at the north is very cold apparently while okinawa is tropical while tokyo was very very mild summer was quite hot but autumn was extremely mild
+dev-01191,1,0,1,0,1,2,4,8,yeah,thank you
+dev-01248,11,9,1,1,0,2,56,6,sorry i know during the fringe you can drink in outdoors,so i know during the fringe you can drink outdoors
+dev-01255,5,0,5,0,0,5,26,18,they are sitting there and,so sitting down in the
+dev-01383,1,1,0,0,0,0,4,0,yeah,yeah
+dev-01423,1,1,0,0,0,0,4,0,yeah,yeah
+dev-01506,4,0,0,4,0,4,11,11,it is a lot,
+dev-01529,1,1,0,0,2,2,5,9,maybe,took off maybe
+dev-01535,2,2,0,0,0,0,9,0,yeah yeah,yeah yeah
+dev-01565,11,10,0,1,0,1,62,5,no because like we do not really have a difficult conversation,no because we do not really have a difficult conversation
+dev-01611,4,4,0,0,0,0,25,0,frustrating to get better,frustrating to get better
+dev-01655,20,19,1,0,1,2,101,9,and i failed and i think i just wait until monday and report to the reception that i have appointment,and i failed and i think i just wait until monday and report to the reception that i have oh yeah
+dev-01715,3,1,2,0,0,2,17,6,plants vs zombies,clans versus zombies
+dev-01729,6,6,0,0,1,1,40,4,about those games and modifications ones,about those games and the modifications ones
+dev-01772,19,14,0,5,0,5,95,22,oh yeah i think i watched someone that used the minecraft to build a computer i mean they build,oh yeah i think i watched someone that used minecraft to build a computer
+dev-01776,8,8,0,0,0,0,39,0,the basic logic behind it and they just,the basic logic behind it and they just
+dev-01792,13,10,3,0,0,3,70,9,so you just use the keystrokes to control the fireboy or watergirl and,so you just use the keystrokes to control the fire boil water and
+dev-01799,1,0,1,0,2,3,9,8,watergirl,what is her
+dev-01813,1,0,0,1,0,1,2,2,so,
+dev-01856,1,1,0,0,0,0,2,0,oh,oh
+dev-01927,2,1,1,0,1,2,16,9,budget statement,budget is limited
+dev-01963,5,3,0,2,0,2,17,8,i can not make it,i can not
+dev-02224,177,168,5,4,4,13,895,38,the whole shebang like the rides i do like rides especially they are so good with the the way they use video as well is like really cool and then like we stayed in a hotel that was like designed like a castle not like the most expensive fancy one they offer but like one of the less fancy expensive ones it still had like a castle vibe like there was like random like medieval statues and stuff around the place like i like just like all the food being themed and like the different areas i like the exploring around like it is like there is a festival called boomtown which has a very different vibe but has a similar thing of like different worlds that you can go between so like you you are in like the kind of like slightly racist aladdin area and then you are in that slightly racist like what is the the one that was set in south america with the day of the dead stuff lo loco or something,the whole shabam like the rides i do like rides especially they are so good with the the way they use video as well it is like really cool and then like we stayed in a hotel that was like designed like a castle not like the most expensive fancy one they offer but like one of the less fancy expensive ones but it still had like a castle vibe like there was like random like medieval statues and stuff around the place like and like just like all the food being themed and like the different areas i like the exploring around like it is like a there is a festival called boom town which has a very different vibe but has a similar thing of like different worlds that you can go between so like you you are in like the kind of like slightly racist aladdin area and then you are in the slightly racist like what is that one that was set in south america with the day of the dead stuff loco
+dev-02274,29,27,2,0,0,2,129,4,just like a little bit more like comfort i still go on those like touring ones and like they are fine i mean i am not dead yet so,just like a little bit more like comforted i still go on those like touring ones and like they are fun i mean i am not dead yet so
+dev-02397,3,0,2,1,0,3,12,11,who did that,bye bye
+dev-02432,8,6,0,2,0,2,24,4,i i think i i was like 6,i think i was like 6
+dev-02490,1,0,1,0,1,2,9,8,badminton,thank you
+dev-02495,35,35,0,0,0,0,167,0,i was a month in and i was feeling like i have learned things i am progressing and then someone arrived and within 2 days she was better than i was after a whole month,i was a month in and i was feeling like i have learned things i am progressing and then someone arrived and within 2 days she was better than i was after a whole month
+dev-02505,8,6,1,1,0,2,32,5,that this is the sport for me so,that this is the spark for me
+dev-02539,18,13,0,5,0,5,75,21,it was too intensive and i did not want to do it again the story of my life,it was too intensive and i did not want to do it again
+dev-02545,3,0,2,1,0,3,12,11,it is easier,thank you
+dev-02548,6,6,0,0,0,0,22,0,so both of you can yep,so both of you can yep
+dev-02638,1,1,0,0,0,0,4,0,yeah,yeah
+dev-02680,7,5,0,2,2,4,32,15,not going to say names of course,i am not going to say names
+dev-02682,1,0,0,1,0,1,2,2,hm,
+dev-02838,1,0,1,0,0,1,7,3,hobbies,huggies
+dev-02857,9,6,3,0,1,4,42,11,and then i would go to this boulder center,and then i would go to these so the tunnel
+dev-02944,33,32,0,1,1,2,164,10,it is possible yeah i do not know but it was interesting actually it was very psychological i think but what what happens to me with board games is that i get bored,it is possible yeah i do not know but it was interesting actually it was very psychological i think but what happens to me with board games is that i get bored yeah
+dev-02992,9,5,0,4,0,4,47,22,oh wow that is surprising because you have been,oh wow that is surprising
+dev-03143,11,7,0,4,0,4,39,12,i can i can i can share it with you yes,i can share it with you yes
+dev-03181,47,39,3,5,4,12,221,33,like because it is very famous and it is very it is hard to find and also there is a martini this martini is the same thing that like very populated and also there is a lot of nightlife people i would say i would say that,like because it is very famous and it is very hard to find and also there is daimartini daimartini is the same thing like very populated and also there is a lot of nightlife people i would say i do not know how to say that
+dev-03215,1,0,1,0,1,2,4,9,yeah,about that
+dev-03217,8,7,0,1,4,5,40,14,a major different period of time i think,and it is a different period of time i think yeah
+dev-03303,32,24,0,8,0,8,128,39,yeah yeah yeah i used to do it a lot actually it was like when i was climbing a lot i used to do it like every 3 days as well so,yeah i used to do it a lot when i was climbing a lot i used to do it every 3 days as well
+dev-03357,95,82,7,6,1,14,472,43,so we do not have that in edinburgh but it was something close i think and finding this type of neighborhood like thing in london i think it was very nice so i would say that peckham is one of the things that i liked i think that that in in hackney they did not happen that much but yeah i dunno i i like this thing of like finding neighborhoods and it is very correlated with the wealth of the people of the place i think because edinburgh is another wealthy city i think,so it was not edinburgh but it was something close i think and finding this type of neighborhood like thing in london i think it was very nice so i would say that beckham is one of the things that i like i think that in hackney it did not happen that much but yeah i do not know i like this thing of finding neighborhoods and it is very correlated with the wealth of the people of the place i think because edinburgh is another wealthy city i think
+dev-03514,1,1,0,0,0,0,5,0,right,right
+dev-03529,28,27,0,1,0,1,112,5,so that is not bad we could do a day at loch ness the 1st day and i am sure there is like some hiking to be done,so that is not bad we could do a day at loch ness the 1st day and i am sure there is some hiking to be done
+dev-03566,2,2,0,0,0,0,7,0,i think,i think
+dev-03588,11,11,0,0,0,0,47,0,so in fact we are just like half an hour detour,so in fact we are just like half an hour detour
+dev-03719,1,1,0,0,0,0,4,0,okay,okay
+dev-03830,16,13,0,3,0,3,63,11,i think we have not because it was a bit too far out of the way,have not because it was a bit too far out of the way
+dev-03852,7,6,1,0,1,2,33,6,okay that is i think that matches,okay that is it i think that matters
+dev-03868,20,19,1,0,0,1,92,3,an hour plus probably like half an hour to an hour by ferry and all the mails and the queues,an hour plus probably like half an hour to an hour by ferry and all the mess and the queues
+dev-03898,2,2,0,0,0,0,12,0,yeah exactly,yeah exactly
+dev-04046,53,52,0,1,0,1,245,5,yeah yeah and i guess like if you are going to read a book from like cover to cover it is a lot better if you have a physical copy because honestly like in my courses i usually just need like one or 2 pages in the middle and never the whole book,yeah and i guess like if you are going to read a book from like cover to cover it is a lot better if you have a physical copy because honestly like in my courses i usually just need like one or 2 pages in the middle and never the whole book
+dev-04119,6,5,0,1,0,1,20,4,i can only use r and,i can only use r
+dev-04152,42,36,2,4,0,6,217,22,but you know know everyone that has got into phd sometimes they are like yeah this is kind of the the thing travel and meet people but we are not experienced anything throughout the pandemic and i am like oh okay yeah,i know everyone that has got into phd sometimes they are like yeah this is kind of the thing travel and meet people but we are not experiencing anything throughout the pandemic and i am like okay yeah
+dev-04177,15,12,0,3,0,3,54,9,but no i was a very strange kid i do not i do not know,but no i was a very strange kid i do not know
+dev-04211,57,53,1,3,3,7,264,27,and then like our teacher i was at school i was like i was doing and our our teacher he literally brought a cassette cause it was so old that it was on cassette and then he has he also had to brought he also had to bring a cassette player to show us yeah yeah yeah,and then like our teacher yeah i was at school i was like i was doing a levels and our teacher he literally brought a cassette because it was so old that it was on cassette and then he has he also had to brought he also had to bring a cassette player to show us yeah
+dev-04353,31,28,0,3,0,3,126,9,and when the bear saw the truck she just stood up on her 2 feet and she put her hands you know like in a like in a in a ballet,and when the bear saw the truck she just stood up on her 2 feet and put her hands you know like in a like in a ballet
+dev-04429,14,12,1,1,0,2,54,4,i i know i know but they are on land they do not float,i know i know but they are on land they do not flow
+dev-04555,4,2,1,1,0,2,20,10,oh okay just curious,okay just kidding
+dev-04564,2,2,0,0,1,1,15,5,monkey business,monkey business yeah
+dev-04577,14,14,0,0,0,0,68,0,i remember just now that in venice 100 years ago or something when i,i remember just now that in venice 100 years ago or something when i
+dev-04652,1,1,0,0,0,0,8,0,romantic,romantic
+dev-04783,3,2,0,1,0,1,9,4,oh my god,oh my
+dev-04788,1,1,0,0,0,0,4,0,yeah,yeah
+dev-04825,8,7,1,0,2,3,38,10,maybe there was a comic book and after,maybe there was a comic book and i have said
+dev-04860,11,10,0,1,0,1,56,8,and then maybe finland if you want to go through further,and then maybe finland if you want to go further
+dev-04869,1,0,0,1,0,1,4,4,okay,
+dev-04897,18,18,0,0,0,0,92,0,thought that he would not have any problem with the cold in winter because he is from sweden,thought that he would not have any problem with the cold in winter because he is from sweden
+dev-04904,2,1,0,1,0,1,13,9,yeah probably,yeah
+dev-04919,8,7,0,1,0,1,48,4,you you were talking about thailand or singapore,you were talking about thailand or singapore
+dev-04926,64,60,0,4,0,4,317,15,yeah tho those were from thailand i think yeah i will never be sure if those tigers were had a good life or maybe they received some sort of a drug in order to be so calm and because there were lots of people there i think there were over 100 tourists and they kept coming and going and everybody was was petting them,yeah those were from thailand i think yeah i will never be sure if those tigers had a good life or maybe they received some sort of drug in order to be so calm and because there were lots of people there i think there were over 100 tourists and they kept coming and going and everybody was petting them
+dev-05120,5,4,0,1,0,1,23,4,huh my game is fortnite,my game is fortnite
+dev-05139,3,3,0,0,0,0,12,0,to listen to,to listen to
+dev-05345,14,14,0,0,0,0,74,0,okay well what is your opinion on cereal before milk or milk before cereal,okay well what is your opinion on cereal before milk or milk before cereal
+dev-05366,8,7,0,1,0,1,41,5,what what language do you find being easy,what language do you find being easy
+dev-05466,7,4,0,3,0,3,32,12,what do you do you like shopping,do you like shopping
+dev-05491,1,0,1,0,1,2,2,8,oh,thank you
+dev-05506,7,7,0,0,0,0,37,0,what book has influenced you the most,what book has influenced you the most
+dev-05516,17,4,5,8,1,14,75,44,okay if that is all let us just see what are you best at apart from dancing,i will tell you best that i brought from dancing
+dev-05538,8,5,1,2,0,3,36,13,all right will you will you be going,will you will you be done
+dev-05569,27,23,3,1,0,4,127,12,it is just this weird chip shop that has been hyped up for no reason it is called binley mega chippy i do not know pretty weird,is this just weird chip shop that has been hyped up for no reason it is called binley mega chippy i do not know very weird
+dev-05616,17,16,0,1,0,1,86,5,that level of reliance but this is someone which i can be vulnerable with you know and,level of reliance but this is someone which i can be vulnerable with you know and
+dev-05617,4,4,0,0,0,0,17,0,okay i think yeah,okay i think yeah
+dev-05651,9,8,1,0,0,1,42,2,find the exact game cause there is so many,find the exact game because there is so many
+dev-05692,19,19,0,0,3,3,96,12,that reminds me i think the major most major game definitely has to be roblox now think about it,that reminds me i think the major most major game definitely has to be roblox now that i think about it yeah
+dev-05842,38,24,3,11,0,14,166,63,right all right i mean that is more than fair enough i would rather like if i were you i would invest in maybe i do not know i i guess i i i feel like projector rooms,i mean that is more than fair enough if i were you i would invest in maybe i do not know i guess i do not need
+dev-05855,11,10,1,0,0,1,53,4,because it is all about the sound and the surround so,because it is all about the sound and the surround yeah
+dev-05951,3,1,0,2,0,2,9,6,oh my god,god
+dev-05972,1,0,1,0,0,1,4,4,what,good
+dev-05976,1,1,0,0,0,0,4,0,yeah,yeah
+dev-06017,3,3,0,0,0,0,16,0,okay fair enough,okay fair enough
+dev-06048,1,1,0,0,0,0,3,0,huh,huh
+dev-06124,4,4,0,0,0,0,18,0,in my mobile phone,in my mobile phone
+dev-06143,9,9,0,0,0,0,52,0,so the education so your company is university right,so the education so your company is university right
+dev-06154,1,0,1,0,0,1,4,3,okay,oh
+dev-06186,8,7,0,1,0,1,35,3,but if maybe because i am a finance,but maybe because i am a finance
+dev-06202,5,4,1,0,0,1,20,3,you mean like a nerd,you mean like a nut
+dev-06284,20,16,0,4,1,5,92,17,on youtube i watch you know the like you already say is a comedian a stand a stand up comedy,on youtube i watch you know like you already say it is a comedian stand up comedy
+dev-06324,1,1,0,0,0,0,4,0,yeah,yeah
+dev-06435,1,1,0,0,0,0,4,0,yeah,yeah
+dev-06454,1,1,0,0,0,0,4,0,yeah,yeah
+dev-06465,54,49,3,2,0,5,263,12,so you are not like plan this so same thing every champion has has got his own or her own abilities so you know their movements and you try to predict the other teams or the enemy is movement and your movement as well and start to plan accordingly so yeah it is a,you need to like plan these so same thing every champion has has got his own or her own abilities so you know their movements and you try to predict the other teams or the enemy is movement and your movement as well and start to plan accordingly so yeah it is
+dev-06487,40,29,8,3,0,11,211,34,they they are a different category of people like they are not like other people like they are a different category they i imagine them like a child quiet person who wants to like just playing the chess and yeah,they are different category of people like they are not like other people like they are different category they i imagine them like a chat quiet person all still like i was playing it just and yeah
+dev-06492,32,31,1,0,2,3,159,10,yeah of course however i mean if you are absent during the entire game until 30 minutes and your team is so behind then there would be no coming back from that,yeah of course however i mean if you are absent you are wearing the entire game until 30 minutes and your team is so behind then there would be no coming back from that
+dev-06554,11,11,0,0,0,0,55,0,and that seems like a test that i would definitely fail,and that seems like a test that i would definitely fail
+dev-06576,31,30,0,1,0,1,136,2,it is a book that talks about well 1st of all it is just a a doctor and his father living alone and his father is paralyzed so he has to,it is a book that talks about well 1st of all it is just a doctor and his father living alone and his father is paralyzed so he has to
+dev-06606,71,69,0,2,0,2,345,9,and actually i mean i liked a lot the idea that that i mean you perceive an image of someone but no matter how close that person is to you you would never know everything about them like he had this idea of his his father that is like this very kind person who would never hurt someone and he is actually paralyzed too so he would not be able to,and actually i mean i liked a lot the idea that i mean you perceive an image of someone but no matter how close that person is to you you would never know everything about them like he had this idea of his father that is like this very kind person who would never hurt someone and he is actually paralyzed too so he would not be able to
+dev-06632,1,0,1,0,0,1,3,4,huh,okay
+dev-06658,23,23,0,0,0,0,107,0,and these are the 3 guys there is also 3 girls the 1st one is monica who is like obsessed with cleaning she,and these are the 3 guys there is also 3 girls the 1st one is monica who is like obsessed with cleaning she
+dev-06768,1,0,0,1,0,1,3,3,huh,
+dev-06807,44,37,6,1,0,7,218,23,a very cool idea and it was i think it was made in stop motion which is like the you know like these like clay characters and then they take pictures and then move it and then take another picture and they will combine,a very cool idea and it was i think it was made in stop motion which is like they you know at least like play characters and then they take pictures and then move it and then take another picture and really but
+dev-06835,1,0,1,0,1,2,4,4,yeah,ha ha
+dev-06842,3,3,0,0,0,0,18,0,both actually both,both actually both
+dev-06864,28,22,0,6,0,6,107,18,no way it it it has got a lot of stuff in it like but yeah it it still is pretty good i i i must admit that,no way it has got a lot of stuff in it but yeah it still is pretty good i must admit that
+dev-07003,9,8,0,1,0,1,39,4,just like a pas pasta dish yeah and you,just like a pasta dish yeah and you
+dev-07120,37,35,0,2,0,2,183,7,okay interesting so covid had an effect on that so in in the area i live as well because it is based on tourism well that is their primary source of income the people are game rangers,okay interesting so covid had an effect on that so in the area i live as well because it is based on tourism well that is their primary source of income people are game rangers
+dev-07285,49,49,0,0,0,0,242,0,it is really amazing and i know someone who has got a hybrid so that actually means that it can run on electricity and it can also run on petrol so you can flick between the 2 so technically that is really good in terms of for the environment,it is really amazing and i know someone who has got a hybrid so that actually means that it can run on electricity and it can also run on petrol so you can flick between the 2 so technically that is really good in terms of for the environment
+dev-07322,26,24,2,0,0,2,115,3,yeah i think i do remember that mom used to let us look at them for a while and then throw them back into the water,yeah i think i do remember that mum used to let us look at them for a while and then throw them back in the water
+dev-07437,9,9,0,0,0,0,49,0,have you ever tried the macaroni cheese from sugo,have you ever tried the macaroni cheese from sugo
+dev-07481,1,1,0,0,0,0,4,0,yeah,yeah
+dev-07494,1,1,0,0,0,0,5,0,right,right
+dev-07498,6,0,1,5,0,6,21,19,no you do not like it,yeah
+dev-07547,42,39,2,1,1,4,185,8,no no way well part time honestly i do not know i just think that i do not want to go to school in the night yeah cause at my school you can either be a day student or a evening student,no no way well part time honestly i do not know i just think that i do not want to go to school in the nights yeah because at my school you can either be a day student or even a student
+dev-07599,23,18,2,3,0,5,100,13,well i want to go to i would love to go to bora bora have you seen like pictures of bora bora before,well i want to go to i would love to go to boroboya have you seen like pictures of boroboya
+dev-07622,5,5,0,0,0,0,24,0,for like the entire year,for like the entire year
+dev-07770,26,18,2,6,0,8,113,23,well like i i i i it actually turned out it was not an issue it was just like a formality but it was pretty funny,like it actually turned out it was not an issue it was a good formality but it was pretty funny
+dev-07789,104,83,10,11,3,24,504,63,they make their money off like one of the player base which is kinda like depressing like it is like is it is it one in a 10 a 100 people that is kinda just super addicted to buying stuff and then they spend so much money that it pays for their meeting 90 people which is kinda like crazy when you think about it like it is like they are spending so much money that like they only need one out of 100 people to actually pay money which is sort of like a almost exploitative but yeah kind of funny as well,make their money off like one of the player base which is kind of like depressing because it is like 100 people is kind of just super addicted to buying stuff and then they spend so much money that it pays for the remaining 99 people which is kind of like crazy when you think about it like it is like they are spending so much money that like they do not need one of 100 people to actually pay money which is sort of like a almost exploitative but yeah kind of funny as well
+dev-07808,21,21,0,0,0,0,98,0,yeah it is just like oh well done you have won a stuffed teddy you have after paying €600 for that,yeah it is just like oh well done you have won a stuffed teddy you have after paying €600 for that
+dev-07857,67,47,7,13,0,20,339,77,like why introduce it as a as a problem yeah like i was saying to you earlier like like all the all my colleagues are over in america for a big conference and like they are like in some mad doggy neighborhood in california it was like san francisco but apparently like you can not wear red in san in california did you ever hear about that,use it as a problem i think i was saying to you earlier all of my colleagues are over in america for a big conference and they are in some mad dodgy neighborhood in california it is like san francisco but apparently you can not wear red in california do you hear about that
+dev-07870,3,1,2,0,1,3,22,6,tecos versus supervalu,tesco is versus superman
+dev-07875,20,19,1,0,1,2,87,3,yeah i do not know what the point is but like they kinda just want to be the number one,yeah i do not know what the point is but like they kind of just want to be the number one
+dev-07972,25,21,1,3,0,4,109,12,ah yeah i mean you just seem like the most chill dude ever and so and it is the most chill bloke in the world,oh yeah i mean you just seem like the most chill dude ever it is the most chill bloke in the world
+dev-07990,7,6,1,0,1,2,29,5,that is unreal oh i like that,that is on rare oh i like that
+dev-08070,16,15,0,1,0,1,80,5,yeah yeah that is all they did they were like much more intelligent at the start,yeah yeah that is all they did they were much more intelligent at the start
+dev-08098,18,15,1,2,0,3,69,9,no no not after you said that i do not know him but i do not like him,not after he said that i do not know him but i do not like him
+dev-08109,40,34,1,5,1,7,193,23,yeah yeah yeah sort like a scout handbook i guess but like for their weird thing i like the most culty thing i have ever seen is when i went to the initiation while in portugal i think that was,yeah yeah yeah sort of like a scout handbook i guess but like further weird thing i like the most culty thing i have ever seen is when i went to the initiation while in portugal
+dev-08127,16,16,0,0,0,0,93,0,they probably have you blindfolded and you have to stick something in your mouth or something,they probably have you blindfolded and you have to stick something in your mouth or something
+dev-08223,37,33,1,3,1,5,179,22,yeah yeah it is kind weird when you think about it but once you catch a fish that goes right out the window because there is just so much fun you just kinda lose all morals really,it is kind of weird when you think about it but once you catch a fish that goes right out the window because there is just so much one you just lose all morals really
+dev-08264,23,19,3,1,0,4,108,11,imagine you went to her house and she is just serving you stuff in like broken bits of glass with dirt on it,imagine you went to her house and she is just serving you stuff and like broken bits of glass would do it
+dev-08297,74,67,5,2,0,7,367,19,no no but you know it started since i live near the seaside let us say sometimes i can go there to breathe some fresh water from the sea but do not think that here in the city there is more wind than in the countryside because sometimes the heat of i you know cars and all the ty types of you know pollution makes the air even hotter than in the countryside sometimes,i do not know but instead since i live near the seaside let us say sometimes i can go there to breathe some fresh water from the sea but do not think that here in the city there is more wind than in the countryside because sometimes the heat of i you know cars and all the types of you know pollution makes the air even hotter than in the countryside sometimes
+dev-08447,1,1,0,0,0,0,5,0,sorry,sorry
+dev-08494,1,0,1,0,0,1,3,2,yes,yeah
+dev-08519,26,20,0,6,0,6,112,18,i just have no time to do it to do to to think about all of those things before it ends actually so when it ends,i just have no time to think about all of those things before it ends actually so when it ends
+dev-08528,1,0,1,0,1,2,2,8,so,thank you
+dev-08653,4,1,0,3,1,4,16,13,yeah you told me,oh yeah
+dev-08670,17,11,1,5,0,6,72,19,just the the shape or or you know it is not it is not very detailed face,just the shape you know it is not a very detailed face
+dev-08706,29,21,0,8,0,8,115,26,and it was it was really nice i mean the weather is is very is not very good but i was lucky i i we had a sunny day,it was really nice i mean the weather is not very good but i was lucky we had a sunny day
+dev-08716,26,24,0,2,0,2,128,8,but the city itself is very beautiful it is the buildings are are very beautiful and yeah it was it was very very nice all right,the city itself is very beautiful it is the buildings are very beautiful and yeah it was it was very very nice all right
+dev-08858,1,1,0,0,0,0,3,0,and,and
+dev-08884,16,14,1,1,0,2,76,7,yeah you know that and there is a the blueberries are all over the place now,you know that and there is any the blueberries are all over the place now
+dev-08939,4,2,2,0,0,2,16,7,fly on the space,fly on this earth
+dev-08961,10,6,0,4,0,4,50,20,yeah their their their system is very is very good,yeah their system is very good
+dev-09059,16,14,0,2,0,2,65,6,yeah just do it for you know to to to be active to be more active,yeah just do it for you know to be active to be more active
+dev-09094,123,84,11,28,1,40,542,142,not like in in in in our our city now so yeah because i am you know i am i am an introverted person so i i do not really like to have too too many people around me and yeah i i think that is what is the like the perfect environment for for me i am not sure about you but like yeah what else they i i think in australia there the tax is very hard you you you can be taxed like 30 to 40% depending on your income yeah but well yeah with with with the tax with the taxes that that high then the i i think the the the how how to call that the the,crowded like in vietnam in our city now so yeah because i am an introverted person so i do not really like to have too many people around me and yeah i think that is what like the perfect environment for me i am not sure about you but like yeah what else i think in australia the tax is very high you can be taxed by 30 40% depending on your income yeah but yeah with the taxes that high then the i think there is a how to how to code it so so
+dev-09271,1,1,0,0,0,0,4,0,yeah,yeah
+dev-09290,26,26,0,0,0,0,120,0,it was very very rare that there was a woman on tv that had that kind of status and made that kind of impression on kids,it was very very rare that there was a woman on tv that had that kind of status and made that kind of impression on kids
+dev-09410,3,1,2,0,1,3,8,7,i was at,or was that it
+dev-09481,4,2,2,0,0,2,21,8,yeah they they bought,yeah they bought it
+dev-09533,18,17,0,1,0,1,90,4,who lived in hollywood and he kind of solved mysteries on the side and stuff like that too,lived in hollywood and he kind of solved mysteries on the side and stuff like that too
+dev-09554,1,1,0,0,0,0,4,0,yeah,yeah
+dev-09555,20,20,0,0,0,0,91,0,i guess a lot of that time was about distraction it was a lot of surface and not much depth,i guess a lot of that time was about distraction it was a lot of surface and not much depth
+dev-09592,21,20,0,1,0,1,99,5,oh okay i do not know him anyway so what are you watching now what what movies are you watching now,oh okay i do not know him anyway so what are you watching now what movies are you watching now
+dev-09635,2,0,1,1,0,2,9,9,fish soup,peace
+dev-09676,2,1,1,0,0,1,9,1,go around,go round
+dev-09697,4,2,0,2,0,2,20,8,i loves cool weather,cool weather
+dev-09732,8,8,0,0,0,0,37,0,why is that is that a wonderful place,why is that is that a wonderful place
+dev-09737,6,4,1,1,1,3,24,8,there is a ci city there,there is just a cd there
+dev-09758,7,7,0,0,0,0,33,0,okay it sounds like a scary thing,okay it sounds like a scary thing
+dev-09812,9,9,0,0,0,0,38,0,do you live in a house or an apartment,do you live in a house or an apartment
+dev-09831,2,0,2,0,2,4,14,14,acoustic right,see you next time

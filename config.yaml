@@ -1,0 +1,24 @@
+# Shared settings. Change them here, never inside a script.
+
+decoding:            # role B: the same for every Whisper size
+  language: en
+  task: transcribe
+  # Whisper's standard decoding: start at temperature 0 and retry hotter only when the output
+  # looks like a repetition loop (compression ratio) or has low confidence (log probability).
+  # Temperature 0 alone left small stuck in loops on 5 of 200 dev utterances.
+  temperature: [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]
+  compression_ratio_threshold: 2.4
+  logprob_threshold: -1.0
+  no_speech_threshold: 0.6
+  beam_size: 5
+  best_of: 5
+  condition_on_previous_text: false
+seed: 0              # reset before every utterance, so retries are reproducible
+
+whisper_sizes: [tiny, base, small, medium, large-v3]
+
+scoring:
+  reference_group: US & Southern British
+  min_speakers: 4          # groups with fewer speakers are marked anecdotal
+  bootstrap_resamples: 1000
+  seed: 0

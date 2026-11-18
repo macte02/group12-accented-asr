@@ -1,0 +1,33 @@
+accent,dev_speakers,dev_utts,dev_min,test_speakers,test_utts,test_min,all_speakers,all_min,l1s
+Mainstream US English,8,1096,77.8,9,887,117.8,17,195.6,"Bulgarian, Catalan, Icelandic, Korean, Mainstream US English, Montenegrin, Spanish, Tagalog, Urdu"
+Vietnamese,4,463,56.6,6,583,75.1,10,131.7,Vietnamese
+Spanish,1,297,22.0,5,879,86.4,6,108.3,"Catalan, Spanish, Spanish (Mexican)"
+Nigerian English,0,0,0.0,5,1356,150.2,5,150.2,Nigerian English
+Jamaican English,2,295,26.3,4,458,46.4,6,72.6,Jamaican English
+Indian English,2,373,21.2,3,631,69.1,5,90.3,"Hindi, Indian English"
+Irish English,4,964,74.2,3,353,50.1,7,124.3,Irish English
+Bulgarian,1,215,8.0,2,23,20.4,3,28.4,Bulgarian
+Kenyan English,0,0,0.0,2,1157,94.5,2,94.5,Kenyan English
+Latin American,1,84,8.5,2,88,17.0,3,25.5,Spanish
+Lithuanian,0,0,0.0,2,578,56.9,2,56.9,Lithuanian
+Chinese,2,447,25.7,2,132,25.5,4,51.2,Mandarin
+Don't know,2,586,39.9,2,95,11.9,4,51.8,"Polish, Russian, Sinhalese"
+Southern British English,9,1190,131.2,2,181,19.1,11,150.4,"Macedonian, Mandarin, Southern British English"
+Scottish English,2,248,49.2,2,200,14.0,4,63.2,Scottish English
+European,2,229,16.9,1,67,9.2,3,26.1,"Filipino, Polish"
+Catalan,1,301,32.5,1,83,17.6,2,50.1,Catalan
+Eastern European,2,862,60.1,1,75,7.0,3,67.0,"Lithuanian, Romanian"
+Italian,6,602,97.8,1,275,28.8,7,126.6,"Italian, Macedonian, Maltese"
+Israeli,0,0,0.0,1,267,30.8,1,30.8,Hebrew
+Romanian,0,0,0.0,1,272,12.4,1,12.4,Romanian
+French,2,55,12.6,1,77,9.4,3,22.0,French
+Ghanain English,0,0,0.0,1,357,31.1,1,31.1,Ghanain English
+Indonesian,0,0,0.0,1,215,15.6,1,15.6,Indonesian
+Indonesian English,2,324,30.5,0,0,0.0,2,30.5,"Bahasa, English"
+German,1,73,9.8,0,0,0.0,1,9.8,German
+Dutch,1,98,7.6,0,0,0.0,1,7.6,Dutch
+Egyptian,2,469,66.8,0,0,0.0,2,66.8,Arabic
+Brazilian,1,96,14.0,0,0,0.0,1,14.0,Portoguese
+Japanese,1,137,11.2,0,0,0.0,1,11.2,Japanese
+Latin,1,98,13.2,0,0,0.0,1,13.2,Spanish
+South African English,2,246,35.1,0,0,0.0,2,35.1,South African English

@@ -135,3 +135,39 @@ def test_pooled_wer_matches_scorer_definition():
     refs = ["HELLO", "WE WENT TO THE PARK AND SAW THE DUCKS", "<LAUGH>"]
     hyps = ["Yellow.", "We went to the park, and saw the ducks.", "ha"]
     assert lm_decode.pooled_wer(refs, hyps) == pytest.approx(1 / 10)
+
+
+def test_merged_label_groups_are_used(root):
+    """A labels.json with "groups": a second C column is merged into C, so C now beats K."""
+    cache = lm_decode.cache_dir("m", "dev", root)
+    groups = [[i] for i in range(len(LABELS))]
+    groups[LABELS.index("C")] = [LABELS.index("C"), len(LABELS)]      # column 9 is another C variant
+    (cache / "labels.json").write_text(json.dumps({"labels": LABELS, "groups": groups}))
+    lp = logprobs("THE CAT SAT")
+    variant = np.full((lp.shape[0], 1), -20.0, dtype=np.float32)
+    variant[lp[:, LABELS.index("C")] == -1.0] = -1.0                    # same score as C where C is spoken
+    np.save(cache / "dev-00009.npy", np.concatenate([lp, variant], axis=1).astype(np.float16))
+    labels, g = lm_decode.load_labels("m", "dev", root)
+    merged = lm_decode.load_logprobs("m", "dev", "dev-00009", g, root)
+    assert merged.shape[1] == len(LABELS)
+    row = merged[lp[:, LABELS.index("C")] == -1.0][0]
+    assert np.isclose(row[LABELS.index("C")], np.log(2 * np.exp(-1.0)), atol=1e-2)   # -0.31 > K's -0.5
+    dec = lm_decode.build_decoder(LABELS, None, None, 0.5, 1.0)
+    assert dec.decode(merged) == "THE CAT SAT"
+
+
+def test_labels_command_writes_files_without_rerunning(root, tmp_path, monkeypatch):
+    from transformers import Wav2Vec2CTCTokenizer
+
+    import pipeline.ctc
+
+    vocab = {"<pad>": 0, "<s>": 1, "</s>": 2, "<unk>": 3, "|": 4, "e": 5, "\u0131": 6, "i": 7}
+    (tmp_path / "vocab.json").write_text(json.dumps(vocab))
+    tok = Wav2Vec2CTCTokenizer(str(tmp_path / "vocab.json"))
+    monkeypatch.setattr(pipeline.ctc, "load_tokenizer", lambda hf_id, target_lang=None: tok)
+    for split in ("dev", "test"):
+        (lm_decode.cache_dir("mms-1b-all", split, root)).mkdir(parents=True)
+    written = lm_decode.write_labels("mms-1b-all", root=root)
+    assert len(written) == 2
+    info = json.loads((lm_decode.cache_dir("mms-1b-all", "test", root) / "labels.json").read_text())
+    assert info["labels"] == ["", " ", "E", "I"] and info["groups"] == [[0], [4], [5], [6, 7]]

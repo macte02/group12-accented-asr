@@ -83,21 +83,38 @@ def test_real_model_chunked_matches_full_length(tmp_path):
 
 # ---------------------------------------------------------------- labels
 def test_labels_for_wav2vec2(tmp_path):
-    labels, cols = lm_labels(tokenizer(tmp_path))
+    labels, groups = lm_labels(tokenizer(tmp_path))
     assert labels == ["", " ", "E", "T", "A", "'"]
-    assert cols.tolist() == [0, 4, 5, 6, 7, 8]
+    assert groups == [[0], [4], [5], [6], [7], [8]]
 
 
 def test_labels_for_lowercase_mms_style_vocab(tmp_path):
     vocab = {"<pad>": 0, "<s>": 1, "</s>": 2, "<unk>": 3, "|": 4, "e": 5, "t": 6, "'": 7}
-    labels, cols = lm_labels(tokenizer(tmp_path, vocab))
+    labels, groups = lm_labels(tokenizer(tmp_path, vocab))
     assert labels == ["", " ", "E", "T", "'"]
 
 
-def test_labels_refuse_case_collisions(tmp_path):
-    vocab = {"<pad>": 0, "|": 1, "a": 2, "A": 3}
-    with pytest.raises(ValueError, match="collide"):
-        lm_labels(tokenizer(tmp_path, vocab, unk_token="<pad>"))
+def test_labels_merge_tokens_that_upper_case_alike(tmp_path):
+    """MMS's English vocabulary has two tokens that both upper-case to "I" (e.g. "i" and dotless "ı")."""
+    from pipeline.ctc import merged_tokens
+
+    vocab = {"<pad>": 0, "|": 1, "a": 2, "A": 3, "\u0131": 4, "i": 5, "e": 6}
+    tok = tokenizer(tmp_path, vocab, unk_token="<pad>")
+    labels, groups = lm_labels(tok)
+    assert labels == ["", " ", "A", "I", "E"]
+    assert groups == [[0], [1], [2, 3], [4, 5], [6]]
+    assert merged_tokens(tok) == {"A": ["a", "A"], "I": ["\u0131", "i"]}
+
+
+def test_merge_columns_adds_probabilities():
+    from pipeline.ctc import merge_columns
+
+    p = np.array([[0.1, 0.2, 0.3, 0.4], [0.25, 0.25, 0.25, 0.25]])
+    out = merge_columns(np.log(p), [[0], [1, 3], [2]])
+    assert np.allclose(np.exp(out), [[0.1, 0.6, 0.3], [0.25, 0.5, 0.25]])
+    assert np.allclose(np.exp(out).sum(axis=1), 1)
+    plain = merge_columns(np.log(p), [[2], [0]])            # no merging: just picks columns
+    assert np.allclose(np.exp(plain), p[:, [2, 0]])
 
 
 def test_greedy_never_emits_special_tokens(tmp_path):
@@ -144,7 +161,7 @@ def test_transcribe_all_writes_hyps_cache_and_resumes(tmp_path):
     lp = np.load(cache / "dev-00002.npy")
     assert lp.dtype == np.float16 and abs(lp.shape[0] - 47.3 * 50) <= 3
     info = json.loads((cache / "labels.json").read_text())
-    assert info["labels"][0] == "" and len(info["columns"]) == len(info["labels"])
+    assert info["labels"][0] == "" and len(info["groups"]) == len(info["labels"])
     assert not list(cache.glob("*.tmp.npy"))
 
 

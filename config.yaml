@@ -40,8 +40,8 @@ lm:
   tune_utterances: 1000      # random dev utterances used for the alpha/beta grid
   tune_beam_width: 50
   beam_width: 100            # final decoding of dev and test
-  alpha: [0.25, 0.5, 0.75, 1.0, 1.25, 1.5]   # LM weight
-  beta: [-1.0, 0.0, 1.0, 2.0, 3.0]          # word insertion bonus
+  alpha: [0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.4]   # LM weight
+  beta: [-1.5, -1.0, -0.5, 0.0, 0.5, 1.0]          # word insertion bonus
   seed: 0
 
 scoring:

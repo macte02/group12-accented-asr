@@ -13,3 +13,11 @@ __pycache__/
 *.arpa.gz
 data/raw/
 data/cache/
+
+# role B: cached frame log-probs (about 0.4 GB for wav2vec 2.0) and the LM files (GBs)
+cache/
+data/lm/
+*.npy
+
+# role B: queue logs (machine-specific)
+logs/

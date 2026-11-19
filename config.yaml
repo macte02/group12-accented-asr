@@ -17,6 +17,33 @@ seed: 0              # reset before every utterance, so retries are reproducible
 
 whisper_sizes: [tiny, base, small, medium, large-v3]
 
+# role B: CTC models. Greedy decoding (no LM) for the model comparison; their frame
+# log-probabilities are cached for the LM experiment.
+ctc_models:
+  wav2vec2-large:
+    hf_id: facebook/wav2vec2-large-960h-lv60-self   # LibriSpeech read speech, upper-case letters
+  mms-1b-all:
+    hf_id: facebook/mms-1b-all                      # 1,000+ languages; English adapter
+    target_lang: eng
+ctc:
+  chunk_s: 20.0              # window length for long segments
+  stride_s: 2.5              # context dropped at each inner window edge (kept window centre: 15 s)
+  max_windows_per_batch: 8   # lower this if a long segment runs out of GPU memory
+
+# role B: n-gram LM in CTC beam search (pyctcdecode + KenLM). Tuned on dev, reported on test.
+lm:
+  acoustic_model: wav2vec2-large       # MMS + LM is a stretch goal: same commands with mms-1b-all
+  name: librispeech-4gram
+  url: https://www.openslr.org/resources/11/4-gram.arpa.gz   # 1.3 GB compressed; slow to load, needs a lot of RAM
+  fallback_name: librispeech-3gram-pruned
+  fallback_url: https://www.openslr.org/resources/11/3-gram.pruned.1e-7.arpa.gz   # 34 MB
+  tune_utterances: 1000      # random dev utterances used for the alpha/beta grid
+  tune_beam_width: 50
+  beam_width: 100            # final decoding of dev and test
+  alpha: [0.25, 0.5, 0.75, 1.0, 1.25, 1.5]   # LM weight
+  beta: [-1.0, 0.0, 1.0, 2.0, 3.0]          # word insertion bonus
+  seed: 0
+
 scoring:
   reference_group: US & Southern British
   min_speakers: 4          # groups with fewer speakers are marked anecdotal

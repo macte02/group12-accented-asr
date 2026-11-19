@@ -12,6 +12,9 @@ Group WER = total errors / total reference words (never an average of utterance 
 Intervals: 1,000 resamples of speakers with replacement inside each group, 95% percentile interval.
 Relative gap = (group WER - reference WER) / reference WER, with the reference group's speakers
 resampled in the same draw, so its interval includes the uncertainty of both groups.
+The same for the absolute gap in WER points (abs_gap) and the relative gap in CER (cer_rel_gap).
+Besides the accent groups there are two pooled rows: ALL (every speaker) and OTHERS (every speaker
+outside the reference group, i.e. "accented speakers" as one group).
 """
 import sys
 
@@ -42,18 +45,30 @@ def bootstrap(spk, rng, n):
     return cols[idx].sum(axis=1)  # shape (n, 4)
 
 
-def aggregate(model, split):
-    spk = speaker_totals(model, split)
+def pooled_groups(spk):
+    """Each accent group, then ALL (every speaker) and OTHERS (every speaker outside the reference group)."""
+    groups = list(spk.groupby("accent_group")) + [("ALL", spk)]
+    others = spk[spk.accent_group != CONFIG["reference_group"]]
+    if len(others) < len(spk):
+        groups.append(("OTHERS", others))
+    return groups
+
+
+def group_draws(spk):
+    """Bootstrap draws for every group in pooled_groups(spk). The seed is fixed, so two models scored
+    on the same speakers get the same resamples: their draws are paired."""
     rng = np.random.default_rng(CONFIG["seed"])
     n = CONFIG["bootstrap_resamples"]
-    ref_name = CONFIG["reference_group"]
+    return {g: bootstrap(t, rng, n) for g, t in pooled_groups(spk)}
 
-    draws = {g: bootstrap(t, rng, n) for g, t in spk.groupby("accent_group")}
-    draws["ALL"] = bootstrap(spk, rng, n)
-    ref_wer = draws[ref_name][:, 0] / draws[ref_name][:, 1] if ref_name in draws else None
+
+def aggregate(model, split):
+    spk = speaker_totals(model, split)
+    ref_name = CONFIG["reference_group"]
+    draws = group_draws(spk)
 
     rows = []
-    for g, t in list(spk.groupby("accent_group")) + [("ALL", spk)]:
+    for g, t in pooled_groups(spk):
         tot = t[COUNTS + ["duration", "utterances"]].sum()
         d = draws[g]
         wer_b, cer_b = d[:, 0] / d[:, 1], d[:, 2] / d[:, 3]
@@ -75,16 +90,23 @@ def aggregate(model, split):
         rows.append(row)
     out = pd.DataFrame(rows)
 
-    if ref_wer is not None:
-        ref_point = out.loc[out.group == ref_name, "wer"].item()
-        out["abs_gap"] = out.wer - ref_point
-        out["rel_gap"] = out.abs_gap / ref_point
-        lo, hi = [], []
+    if ref_name in draws:
+        ref = out[out.group == ref_name].iloc[0]
+        ref_wer = draws[ref_name][:, 0] / draws[ref_name][:, 1]
+        ref_cer = draws[ref_name][:, 2] / draws[ref_name][:, 3]
+        out["abs_gap"] = out.wer - ref.wer
+        out["rel_gap"] = out.abs_gap / ref.wer
+        out["cer_rel_gap"] = (out.cer - ref.cer) / ref.cer
+        intervals = {"abs_gap": [], "rel_gap": [], "cer_rel_gap": []}
         for g in out.group:
-            gap_b = (draws[g][:, 0] / draws[g][:, 1] - ref_wer) / ref_wer
-            lo.append(np.percentile(gap_b, 2.5))
-            hi.append(np.percentile(gap_b, 97.5))
-        out["rel_gap_lo"], out["rel_gap_hi"] = lo, hi
+            wer_b = draws[g][:, 0] / draws[g][:, 1]
+            cer_b = draws[g][:, 2] / draws[g][:, 3]
+            intervals["abs_gap"].append(wer_b - ref_wer)
+            intervals["rel_gap"].append((wer_b - ref_wer) / ref_wer)
+            intervals["cer_rel_gap"].append((cer_b - ref_cer) / ref_cer)
+        for name, gap_draws in intervals.items():
+            out[name + "_lo"] = [np.percentile(b, 2.5) for b in gap_draws]
+            out[name + "_hi"] = [np.percentile(b, 97.5) for b in gap_draws]
     else:
         print(f"WARNING: reference group '{ref_name}' not in the scored data, no gaps computed")
 

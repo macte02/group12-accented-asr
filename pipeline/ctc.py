@@ -98,23 +98,68 @@ def real_columns(tokenizer):
 
 
 def lm_labels(tokenizer):
-    """Labels for pyctcdecode and the logit columns they belong to.
+    """Labels for pyctcdecode and, for each label, the logit columns it stands for.
 
     Blank (the pad token) becomes "", the word delimiter "|" becomes " ", and the other special
-    tokens (<s>, </s>, <unk>) are dropped, columns included, so they can never end up in a word.
-    Letters are upper-cased to match the LibriSpeech LM, whose words are upper case; MMS writes
-    lower case. Returns (labels, column indices).
+    tokens (<s>, </s>, <unk>) are dropped, so they can never end up in a word. Letters are
+    upper-cased to match the LibriSpeech LM, whose words are upper case; MMS writes lower case.
+    Tokens that become the same label are merged into one, their probabilities added: MMS's English
+    vocabulary has two tokens that both upper-case to "I". Returns (labels, groups of columns).
     """
     blank = tokenizer.pad_token
     delim = getattr(tokenizer, "word_delimiter_token", "|")
     tokens, cols = real_columns(tokenizer)
-    labels = ["" if t == blank else " " if t == delim else t.upper() for t in tokens]
-    if len(set(labels)) != len(labels):
-        dup = sorted({l for l in labels if labels.count(l) > 1})
-        raise ValueError(f"labels collide after upper-casing: {dup}")
-    if labels.count("") != 1 or labels.count(" ") != 1:
-        raise ValueError("expected exactly one blank and one word delimiter in the vocabulary")
-    return labels, np.array(cols)
+    labels, groups = [], []
+    for tok, col in zip(tokens, cols):
+        label = "" if tok == blank else " " if tok == delim else tok.upper()
+        if label in labels:
+            groups[labels.index(label)].append(int(col))
+        else:
+            labels.append(label)
+            groups.append([int(col)])
+    if "" not in labels or " " not in labels:
+        raise ValueError("expected a blank (pad) token and a word delimiter in the vocabulary")
+    return labels, groups
+
+
+def merged_tokens(tokenizer):
+    """{label: [tokens]} for labels that merge more than one token (for reporting)."""
+    labels, groups = lm_labels(tokenizer)
+    vocab = vocab_list(tokenizer)
+    return {lab: [vocab[c] for c in g] for lab, g in zip(labels, groups) if len(g) > 1}
+
+
+def merge_columns(logprobs, groups):
+    """Log-probs [frames, vocab] -> [frames, labels]. A merged label gets the log of the summed
+    probabilities of its tokens; a plain label just keeps its column."""
+    if all(len(g) == 1 for g in groups):
+        return logprobs[:, [g[0] for g in groups]]
+    out = np.empty((logprobs.shape[0], len(groups)), dtype=logprobs.dtype)
+    for k, g in enumerate(groups):
+        out[:, k] = logprobs[:, g[0]] if len(g) == 1 else np.logaddexp.reduce(logprobs[:, g], axis=1)
+    return out
+
+
+def write_lm_labels(cache, tokenizer):
+    """Save the LM decoder's labels next to the cached log-probs, so the LM step needs no model files."""
+    import json
+    from pathlib import Path
+
+    Path(cache).mkdir(parents=True, exist_ok=True)
+    labels, groups = lm_labels(tokenizer)
+    info = {"labels": labels, "groups": groups, "vocab": vocab_list(tokenizer)}
+    (Path(cache) / "labels.json").write_text(json.dumps(info, ensure_ascii=False, indent=1), encoding="utf-8")
+    return merged_tokens(tokenizer)
+
+
+def load_tokenizer(hf_id, target_lang=None):
+    """Only the tokenizer of a CTC checkpoint (for writing labels without loading the model)."""
+    from transformers import AutoTokenizer
+
+    tokenizer = AutoTokenizer.from_pretrained(hf_id)
+    if target_lang:
+        tokenizer.set_target_lang(target_lang)
+    return tokenizer
 
 
 def load_ctc(hf_id, target_lang=None, device="cpu"):

@@ -12,14 +12,13 @@ Rerunning the same command resumes: utterances already in the hyp file are skipp
 --fresh starts over. --no-cache skips saving log-probs (the LM step then cannot use this run).
 """
 import argparse
-import json
 import time
 from pathlib import Path
 
 import numpy as np
 import yaml
 
-from pipeline.ctc import chunked_logprobs, greedy_text, lm_labels, load_ctc, make_forward, prepare, vocab_list
+from pipeline.ctc import chunked_logprobs, greedy_text, load_ctc, make_forward, prepare, write_lm_labels
 from pipeline.edacc import ROOT
 from pipeline.runlog import HypWriter, split_ids
 
@@ -32,14 +31,13 @@ def cache_dir(model_name, split, root=ROOT):
 
 def write_labels(cache, tokenizer):
     """Save the LM decoder's labels next to the cached log-probs, so the LM step needs no model files."""
-    Path(cache).mkdir(parents=True, exist_ok=True)
     try:
-        labels, cols = lm_labels(tokenizer)
+        merged = write_lm_labels(cache, tokenizer)
     except ValueError as e:
         print(f"WARNING: no LM labels for this vocabulary ({e}); greedy results are unaffected")
         return
-    info = {"labels": labels, "columns": cols.tolist(), "vocab": vocab_list(tokenizer)}
-    (Path(cache) / "labels.json").write_text(json.dumps(info, ensure_ascii=False, indent=1), encoding="utf-8")
+    for label, toks in merged.items():
+        print(f"note: tokens {toks} are merged into the LM label {label!r}")
 
 
 def transcribe_all(audio, forward, feature_extractor, tokenizer, out, cache=None, chunk=None, log_every=200):

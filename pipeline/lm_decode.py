@@ -2,6 +2,7 @@
 
     python -m pipeline.lm_decode download              # LibriSpeech 4-gram into data/lm/ (once)
     python -m pipeline.lm_decode tune wav2vec2-large   # alpha/beta grid on 1,000 dev utterances
+    python -m pipeline.lm_decode labels mms-1b-all     # only if labels.json is missing (older runs)
     python -m pipeline.lm_decode decode wav2vec2-large # best alpha/beta on all of dev and test
     python -m pipeline.score wav2vec2-large-lm test     # then score like any other model
 
@@ -30,6 +31,7 @@ import numpy as np
 import pandas as pd
 import yaml
 
+from pipeline.ctc import merge_columns
 from pipeline.edacc import ROOT
 from pipeline.normalize import normalize
 from pipeline.runlog import HypWriter
@@ -108,17 +110,39 @@ def cache_dir(model, split, root=ROOT):
 
 
 def load_labels(model, split, root=ROOT):
+    """(labels, groups of columns). Older label files list one column per label ("columns")."""
     info = json.loads((cache_dir(model, split, root) / "labels.json").read_text(encoding="utf-8"))
-    return info["labels"], np.array(info["columns"])
+    groups = info.get("groups") or [[c] for c in info["columns"]]
+    return info["labels"], groups
 
 
 def cached_ids(model, split, root=ROOT):
     return sorted(p.stem for p in cache_dir(model, split, root).glob("*.npy") if not p.stem.endswith(".tmp"))
 
 
-def load_logprobs(model, split, uid, columns, root=ROOT):
+def load_logprobs(model, split, uid, groups, root=ROOT):
     lp = np.load(cache_dir(model, split, root) / f"{uid}.npy").astype(np.float32)
-    return lp[:, columns]
+    return merge_columns(lp, groups)
+
+
+def write_labels(model, root=ROOT):
+    """(Re)write labels.json for a model's cached log-probs from its tokenizer, without rerunning it."""
+    from pipeline.ctc import load_tokenizer, write_lm_labels
+
+    spec = CONFIG["ctc_models"][model]
+    tokenizer = load_tokenizer(spec["hf_id"], spec.get("target_lang"))
+    written = []
+    for split in ("dev", "test"):
+        d = cache_dir(model, split, root)
+        if d.exists():
+            merged = write_lm_labels(d, tokenizer)
+            written.append(d)
+    if not written:
+        raise FileNotFoundError(f"no cached log-probs for {model}; run pipeline.run_ctc first")
+    for label, toks in merged.items():
+        print(f"note: tokens {toks} are merged into the LM label {label!r}")
+    print("wrote labels.json in", ", ".join(str(d) for d in written))
+    return written
 
 
 # ------------------------------------------------------------------ decoding and WER
@@ -168,11 +192,11 @@ def tune(model, lm_name, refs, root=ROOT, alphas=None, betas=None, n=None, beam_
     beam_width = beam_width or LM["tune_beam_width"]
     seed = LM["seed"] if seed is None else seed
 
-    labels, cols = load_labels(model, "dev", root)
+    labels, groups = load_labels(model, "dev", root)
     ids = tuning_ids(model, refs, n, seed, root)
     if not ids:
         raise ValueError(f"no cached dev log-probs for {model}; run pipeline.run_ctc first")
-    lps = [load_logprobs(model, "dev", u, cols, root) for u in ids]
+    lps = [load_logprobs(model, "dev", u, groups, root) for u in ids]
     ref_list = [refs[u] for u in ids]
     lm_file = lm_path(lm_name, root)
     unigrams = lm_files(lm_name, root)["unigrams"].read_text(encoding="utf-8").split()
@@ -222,7 +246,7 @@ def decode(model, splits=("dev", "test"), root=ROOT, beam_width=None, jobs=1, ba
     lm_file = lm_path(params["lm"], root)
     unigrams = lm_files(params["lm"], root)["unigrams"].read_text(encoding="utf-8").split()
     for split in splits:
-        labels, cols = load_labels(model, split, root)
+        labels, groups = load_labels(model, split, root)
         decoder = build_decoder(labels, lm_file, unigrams, params["alpha"], params["beta"])
         path = Path(root) / "hyp" / f"{model}-lm.{split}.jsonl"
         with HypWriter(path, fresh=fresh) as out:
@@ -232,7 +256,7 @@ def decode(model, splits=("dev", "test"), root=ROOT, beam_width=None, jobs=1, ba
             for k in range(0, len(todo), batch):
                 part = todo[k:k + batch]
                 start = time.perf_counter()
-                hyps = decode_many(decoder, [load_logprobs(model, split, u, cols, root) for u in part], beam_width, jobs)
+                hyps = decode_many(decoder, [load_logprobs(model, split, u, groups, root) for u in part], beam_width, jobs)
                 each = round((time.perf_counter() - start) / len(part), 3)
                 for u, h in zip(part, hyps):
                     out.write({"utt_id": u, "hyp": h, "runtime": each})
@@ -249,6 +273,8 @@ def main(argv=None):
     t.add_argument("model", nargs="?", default=LM["acoustic_model"])
     t.add_argument("--lm", default=None, help="LM name (default: lm.name from config.yaml)")
     t.add_argument("--jobs", type=int, default=max(1, (os.cpu_count() or 2) - 1))
+    lb = sub.add_parser("labels", help="rewrite labels.json for cached log-probs (no rerun needed)")
+    lb.add_argument("model")
     c = sub.add_parser("decode", help="decode dev and test with the tuned alpha/beta")
     c.add_argument("model", nargs="?", default=LM["acoustic_model"])
     c.add_argument("--splits", nargs="+", default=["dev", "test"])
@@ -259,6 +285,8 @@ def main(argv=None):
     if a.cmd == "download":
         name, url = (LM["fallback_name"], LM["fallback_url"]) if a.fallback else (LM["name"], LM["url"])
         download(name, url)
+    elif a.cmd == "labels":
+        write_labels(a.model)
     elif a.cmd == "tune":
         tune(a.model, a.lm or LM["name"], references(), jobs=a.jobs)
     else:

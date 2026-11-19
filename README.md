@@ -27,6 +27,11 @@ python -m pytest tests
 | `align/<model>.<split>.jsonl` | word alignment per utterance: `[op, ref_word, hyp_word]` with op = equal, substitute, delete, insert | `pipeline.score` |
 | `scores/<model>.<split>.groups.csv` | WER/CER per accent group with 95% intervals and the relative gap | `pipeline.aggregate` |
 | `analysis/` | scripts that make the report's tables and figures | everyone |
+| `analysis/style.py` | the shared look of every figure (colours, fonts, saving) | B |
+| `cache/logprobs/<model>.<split>/` | frame log-probabilities of the CTC models, input to the LM step (not in git) | B |
+| `scores/<model>-lm.tuning.csv`, `.params.json` | the LM's alpha/beta grid on dev and the chosen values | B |
+| `scores/<model>-lm.test.effect.csv` | Table 4: WER with and without the LM per accent group | B |
+| `figures/` | report figures, PDF and PNG | everyone |
 | `config.yaml` | decoding settings, reference group, bootstrap settings | change here only |
 
 Splits are called `dev` (EdAcc validation) and `test`. Utterance ids are `<split>-<row index in EdAcc's split>`,
@@ -77,6 +82,118 @@ temperatures only when the output looks like a repetition loop (compression rati
 confidence. The seed is reset before every utterance, so reruns give the same text. With temperature 0 alone,
 Whisper small got stuck in loops on 5 of 200 dev utterances ("it is it is ..." 86 times on a 3-word utterance,
 "don't forget to subscribe ..." for "okay"), and those 5 held 197 of its 857 errors.
+
+## Role B: all model runs and the LM experiment
+
+### Install
+
+On the GPU machine (model runs), the Setup above plus nothing else: `transformers` is in requirements.txt.
+
+On the machine that runs the LM step (CPU only; Linux, macOS or WSL; KenLM is hard to build on plain Windows):
+
+```
+pip install --no-deps pyctcdecode && pip install pygtrie hypothesis
+pip download --no-deps --no-binary :all: kenlm
+tar xzf kenlm-0.3.0.tar.gz && cd kenlm-0.3.0
+pip install cython && cython --cplus python/kenlm.pyx -o python/kenlm.cpp && pip install . && cd ..
+```
+
+pyctcdecode is installed without its dependencies because its metadata pins numpy<2; it runs fine on numpy 2.
+pip will print "pyctcdecode 0.5.0 requires numpy<2.0.0": that warning is expected and harmless.
+KenLM's PyPI package ships C++ generated for older Pythons and fails to compile on Python 3.13; regenerating
+it with Cython, as above, fixes that. Optional: KenLM's `build_binary` tool on your PATH makes the download
+step also write a binary LM, which loads much faster.
+
+### 1. Smoke run first (200 utterances per split, as for Whisper)
+
+```
+python -m pipeline.run_ctc wav2vec2-large dev --ids data/smoke200.dev.txt
+python -m pipeline.score wav2vec2-large dev
+```
+
+The EdAcc paper reports 33.4% dev / 36.1% test WER for wav2vec 2.0, so the smoke number should be in that range.
+Check the runtime per utterance in the hyp file before starting the full runs.
+
+### 2. Full runs (each command resumes if interrupted; the smoke utterances are not redone)
+
+```
+python -m pipeline.run_whisper tiny dev        (and test; then base, small, medium, large-v3)
+python -m pipeline.run_ctc wav2vec2-large dev  (and test)
+python -m pipeline.run_ctc mms-1b-all dev      (and test)
+python -m pipeline.score <model> <split>       (for each)
+python -m pipeline.aggregate <model> all
+```
+
+- Rerunning a command after a crash continues where it stopped. `--fresh` starts over: use it if you change
+  decoding or chunking settings after a run has started, so one file never mixes two settings.
+- wav2vec 2.0 and MMS cut segments longer than 20 s into overlapping windows (2.5 s of context dropped at each
+  inner edge) and join the windows' centres, so the 536 s segments fit in GPU memory. If a long segment still
+  runs out of memory, lower `ctc.max_windows_per_batch` in config.yaml.
+- Greedy decoding (no LM) is the CTC models' entry in the model comparison. The same run saves frame
+  log-probabilities under `cache/` (about 0.4 GB for wav2vec 2.0, dev + test) for the LM step.
+- MMS writes lower case, wav2vec 2.0 upper case; the normalizer makes them comparable.
+
+### 3. The LM experiment (Table 4)
+
+```
+python -m pipeline.lm_decode download            # LibriSpeech 4-gram from OpenSLR into data/lm/ (1.3 GB)
+python -m pipeline.lm_decode tune wav2vec2-large # alpha/beta grid on 1,000 random dev utterances
+python -m pipeline.lm_decode decode wav2vec2-large
+python -m pipeline.score wav2vec2-large-lm test
+python -m analysis.lm_effect wav2vec2-large      # Table 4 + figures/lm_effect.wav2vec2-large.test.pdf
+```
+
+- Copy `cache/logprobs/wav2vec2-large.*` to the LM machine if it is not the GPU machine.
+- `tune` decodes 1,000 dev utterances for each of the 30 alpha/beta pairs in config.yaml and keeps the pair with
+  the lowest pooled WER (same normalizer and counting as the scorer). It warns if the best pair is on the edge of
+  the grid: widen the grid in config.yaml and tune again. The grid and the greedy WER on the same utterances are
+  saved in `scores/wav2vec2-large-lm.tuning.csv`.
+- If the 4-gram is too big for the machine's memory, `download --fallback` gets the pruned 3-gram (34 MB) and
+  `tune --lm librispeech-3gram-pruned` uses it. Say which LM was used in the report.
+- Decoding uses all CPU cores but one; if it ever hangs, add `--jobs 1`.
+- `analysis.lm_effect` compares the two alignments word by word: errors the LM fixed, errors it introduced,
+  how many of the fixed substitutions were near-misses (2 letters or fewer apart), and the WER change per group
+  with a paired speaker-bootstrap interval.
+
+### Running on Paniikki (Aalto's GPU computer lab)
+
+What we learned running all of this on Paniikki machine `smith` (RTX 3080, 10 GB):
+
+- Students cannot write to `/l` there, so the scripts put everything on the same local disk under
+  `/var/tmp/<username>`: the Python environment, EdAcc's audio, the models and all outputs.
+  It belongs to that one machine and is not backed up: always come back to the same machine, and copy
+  results home or push them to git.
+- On Aalto desktops `$USER` can be your email address; the scripts use `id -un` (your real username).
+- **Logging out stops every job you started**, tmux included, and lingering is not allowed. So runs only
+  happen while you are logged in (a locked screen is fine). Everything resumes, so this only costs time.
+- Whisper large-v3 fits on 10 GB only when loaded on the CPU first and then moved to the GPU
+  (`run_whisper.py` does this). All 14 runs below took about one and a half lab days.
+
+```
+mkdir -p /var/tmp/$(id -un) && cd /var/tmp/$(id -un)
+git clone git@github.com:macte02/group12-accented-asr.git group12
+cd group12
+bash scripts/paniikki_setup.sh               # once: environment, PyTorch, tests (about 15 min)
+source scripts/paniikki_env.sh               # in every new terminal
+bash scripts/run_all.sh                      # the whole queue; leave this terminal open
+python -m pipeline.progress                  # in a second terminal: done / total and hours left
+tail logs/queue.log                          # what the queue is doing
+```
+
+### Full runs (dev 9,014 and test 8,537 scored utterances, all 7 models)
+
+| Model | Dev WER | Test WER |
+| --- | --- | --- |
+| Whisper tiny | 29.55% | 30.81% |
+| Whisper base | 23.83% | 25.64% |
+| Whisper small | 20.10% | 21.02% |
+| Whisper medium | 17.74% | 19.06% |
+| Whisper large-v3 | 16.16% | 17.16% |
+| wav2vec 2.0 large (greedy, no LM) | 35.54% | 37.24% |
+| MMS 1B all (greedy, no LM) | 39.21% | 40.88% |
+
+The EdAcc paper reports Whisper large at 16.4% / 19.7% and wav2vec 2.0 at 33.4% / 36.1% (dev / test).
+Per-group results with intervals: `scores/<model>.all.groups.csv`.
 
 ## Week-1 check
 

@@ -12,3 +12,9 @@ pytest
 
 # models (role B); torch should come from the CUDA index, see README
 openai-whisper
+transformers>=4.40        # wav2vec 2.0 and MMS
+
+# LM experiment (role B), installed separately, see README "Role B":
+#   pyctcdecode  -> pip install --no-deps pyctcdecode && pip install pygtrie hypothesis
+#                   (its metadata pins numpy<2, which would downgrade numpy; it runs fine on numpy 2)
+#   kenlm        -> built from source, see README

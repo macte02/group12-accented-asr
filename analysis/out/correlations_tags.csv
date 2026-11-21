@@ -1,0 +1,16 @@
+model,condition,utterances,ref_words,pooled_wer
+whisper-large-v3,Clean (no tags),15191,241056,0.1649
+whisper-large-v3,Any acoustic/speech tag,2360,64032,0.1738
+whisper-large-v3,Contains <OVERLAP>,422,9253,0.2218
+whisper-large-v3,Contains <LAUGH>,1371,36300,0.1388
+whisper-large-v3,Contains <FOREIGN> or <DTMF>,594,21583,0.2149
+wav2vec2-large,Clean (no tags),15191,241056,0.3581
+wav2vec2-large,Any acoustic/speech tag,2360,64032,0.3869
+wav2vec2-large,Contains <OVERLAP>,422,9253,0.4492
+wav2vec2-large,Contains <LAUGH>,1371,36300,0.3508
+wav2vec2-large,Contains <FOREIGN> or <DTMF>,594,21583,0.4262
+mms-1b-all,Clean (no tags),15191,241056,0.3953
+mms-1b-all,Any acoustic/speech tag,2360,64032,0.4211
+mms-1b-all,Contains <OVERLAP>,422,9253,0.4794
+mms-1b-all,Contains <LAUGH>,1371,36300,0.3884
+mms-1b-all,Contains <FOREIGN> or <DTMF>,594,21583,0.4582

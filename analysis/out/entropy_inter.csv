@@ -1,0 +1,9 @@
+level,unit,num_categories,total,shannon_H,max_H_log2K,normalized_H,renyi_H_0.5,renyi_H_2.0,js_div_uniform,tvd_uniform
+13 Accent Groups,utterances,13,17551.0,3.562,3.7,0.963,3.631,3.425,0.034,0.175
+13 Accent Groups,ref_words,13,305088.0,3.517,3.7,0.95,3.607,3.348,0.045,0.206
+13 Accent Groups,duration_sec,13,113583.182,3.544,3.7,0.958,3.621,3.401,0.039,0.181
+13 Accent Groups,speakers,13,122.0,3.421,3.7,0.924,3.563,3.147,0.066,0.247
+32 Raw Accents,utterances,32,17551.0,4.547,5.0,0.909,4.748,4.278,0.117,0.343
+32 Raw Accents,ref_words,32,305088.0,4.513,5.0,0.903,4.732,4.21,0.124,0.343
+32 Raw Accents,duration_sec,32,113583.182,4.557,5.0,0.911,4.755,4.282,0.114,0.329
+32 Raw Accents,speakers,32,122.0,4.52,5.0,0.904,4.756,4.12,0.114,0.33

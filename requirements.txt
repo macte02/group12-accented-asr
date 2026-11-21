@@ -9,6 +9,7 @@ jiwer>=3.0
 pyyaml
 matplotlib
 pytest
+wordfreq
 
 # models (role B); torch should come from the CUDA index, see README
 openai-whisper

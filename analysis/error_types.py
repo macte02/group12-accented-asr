@@ -108,9 +108,9 @@ def plot_error_types(summary_df: pd.DataFrame, order: list[str]) -> None:
     style.apply()
     plot_models = ["whisper-large-v3", "wav2vec2-large", "mms-1b-all"]
     labels = [
-        f"{g} (ref)" if g == REF else ("Middle Eastern *" if g == "Middle Eastern" else g)
-        for g in order
-    ]
+            "US & Southern British (reference)" if g == REF else ("Middle Eastern *" if g == "Middle Eastern" else g)
+            for g in order
+        ]
     y = np.arange(len(order))
 
     fig, axes = plt.subplots(1, 3, figsize=(8.2, 4.3), sharey=True)
@@ -139,6 +139,9 @@ def plot_error_types(summary_df: pd.DataFrame, order: list[str]) -> None:
 
     axes[0].set_yticks(y)
     axes[0].set_yticklabels(labels)
+    axes[0].get_yticklabels()[0].set_fontweight("bold")
+    for ax in axes:
+        ax.axhspan(-0.45, 0.45, color="#c9c9c9", zorder=0)
     axes[0].set_xlabel("Errors per reference word")
     axes[1].set_xlabel("Errors per reference word")
     axes[2].set_xlabel("Errors per reference word")

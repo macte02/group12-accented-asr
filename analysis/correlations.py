@@ -183,7 +183,7 @@ def plot_correlations(word_df: pd.DataFrame, spk_df: pd.DataFrame, order: list[s
     # Panel B: Speaker-level WER distribution for Whisper large-v3
     w_spk = spk_df[spk_df["model"] == "whisper-large-v3"]
     labels = [
-        f"{g} (ref)" if g == REF else ("Middle Eastern *" if g == "Middle Eastern" else g)
+        "US & Southern British (reference)" if g == REF else ("Middle Eastern *" if g == "Middle Eastern" else g)
         for g in order
     ]
     rng = np.random.default_rng(42)
@@ -204,6 +204,11 @@ def plot_correlations(word_df: pd.DataFrame, spk_df: pd.DataFrame, order: list[s
 
     ax2.set_yticks(np.arange(len(order)))
     ax2.set_yticklabels(labels)
+    ax2.get_yticklabels()[0].set_fontweight("bold")
+    ax2.axhspan(-0.45, 0.45, color="#c9c9c9", zorder=0)
+    ref_med = float(w_spk[w_spk["accent_group"] == REF]["speaker_wer"].median())
+    ax2.axvline(ref_med, color=style.MUTED, linestyle="--", linewidth=1.0, zorder=1)
+    ax2.set_xlabel("Speaker WER (bold: reference group; dashed: ref median)")
     ax2.invert_yaxis()
     ax2.set_title("B. Speaker WER spread (Whisper large-v3)")
     ax2.set_xlabel("Speaker WER (vertical tick = median)")

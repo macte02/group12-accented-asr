@@ -1,0 +1,8 @@
+model,wer_all,rank_corr_with_best,four_hardest,same_four_as_best
+whisper-tiny,0.302,0.973,"Jamaican English, Vietnamese, Nigerian English, Other East & Southeast Asian",True
+whisper-base,0.248,0.989,"Vietnamese, Jamaican English, Nigerian English, Other East & Southeast Asian",True
+whisper-small,0.206,0.989,"Vietnamese, Jamaican English, Other East & Southeast Asian, Nigerian English",True
+whisper-medium,0.184,0.989,"Vietnamese, Jamaican English, Nigerian English, Other East & Southeast Asian",True
+whisper-large-v3,0.167,1.0,"Vietnamese, Jamaican English, Other East & Southeast Asian, Nigerian English",True
+wav2vec2-large,0.364,0.956,"Vietnamese, Nigerian English, Jamaican English, Other East & Southeast Asian",True
+mms-1b-all,0.401,0.978,"Jamaican English, Vietnamese, Nigerian English, Other East & Southeast Asian",True

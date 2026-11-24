@@ -3,7 +3,7 @@ import jiwer
 import numpy as np
 import pandas as pd
 
-from pipeline.aggregate import bootstrap
+from pipeline.aggregate import CONFIG, bootstrap, pooled_groups
 from pipeline.score import word_ops
 
 
@@ -33,3 +33,11 @@ def test_bootstrap_resamples_whole_speakers():
     wer = draws[:, 0] / draws[:, 1]
     assert draws.shape == (200, 4)
     assert set(np.round(wer, 3)) <= {0.0, 0.5, 1.0}
+
+
+def test_others_is_everyone_outside_the_reference_group():
+    ref = CONFIG["reference_group"]
+    spk = pd.DataFrame({"accent_group": [ref, ref, "Vietnamese", "Indian English"], "speaker": ["a", "b", "c", "d"]})
+    groups = dict(pooled_groups(spk))
+    assert list(groups["ALL"].speaker) == ["a", "b", "c", "d"]
+    assert list(groups["OTHERS"].speaker) == ["c", "d"]

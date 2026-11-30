@@ -1,0 +1,14 @@
+accent_group,speakers,anecdotal,utterances,ref_words,duration_min,speaker_H,speaker_evenness,num_l1s,l1_H
+US & Southern British,28,False,3010,55941,330.5,4.593,0.955,12,2.839
+Other European,15,False,1320,28403,183.3,3.748,0.959,8,2.378
+Spanish & Latin American,13,False,1806,31279,203.4,3.466,0.937,4,1.425
+Irish & Scottish English,11,False,1682,34782,181.7,3.303,0.955,2,0.897
+Vietnamese,10,False,992,15247,126.0,3.206,0.965,1,-0.0
+Eastern European,9,False,1800,25367,159.0,2.86,0.902,3,1.417
+Other East & Southeast Asian,8,False,1112,12877,103.3,2.953,0.984,5,1.97
+Jamaican English,6,False,716,11206,69.9,2.545,0.985,1,-0.0
+Indian English,5,False,955,15643,86.5,2.195,0.945,2,0.889
+Nigerian English,5,False,1295,26767,147.4,1.957,0.843,1,-0.0
+Other African English,5,False,1525,24541,156.7,2.063,0.888,3,1.304
+Unknown,4,False,635,8343,49.6,1.616,0.808,3,1.475
+Middle Eastern,3,True,703,14692,95.4,1.515,0.956,2,0.937

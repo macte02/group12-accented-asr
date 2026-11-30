@@ -1,0 +1,4 @@
+model,spearman_ref_words_vs_wer,p_words,spearman_duration_vs_wer,p_duration,median_wer_short_1to3w,median_wer_long_15plusw
+whisper-large-v3,-0.2113,2.3494977771054256e-176,-0.2582,2.905513099286848e-265,0.6667,0.1154
+wav2vec2-large,-0.6703,0.0,-0.6626,0.0,1.0,0.3
+mms-1b-all,-0.6963,0.0,-0.6676,0.0,1.0,0.3333
